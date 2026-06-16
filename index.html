@@ -91,18 +91,29 @@
             <h2 class="mb-5">My Project</h2>
             <div class="row justify-content-center">
                 <div class="col-md-8 col-lg-5 mb-4">
-                    <div class="card h-100">
+                    <div class="card h-100 project-card" data-title="GoSabang" data-role="Web Developer"
+                        data-year="2023"
+                        data-problem="Lack of an integrated Geographic Information System (GIS) to support tourism and accommodation discovery in Sabang, making it difficult for visitors to find destinations that match their preferences."
+                        data-solution="Developed a GIS-Based Tourism & Hospitality Smart Discovery System that enables tourists to explore attractions and accommodations through interactive maps, location search, and intelligent recommendation features."
+                        data-features='["GIS-based interactive map","Tourism and accommodation information","Precise location search","Personalized destination recommendations","K-Means clustering to categorize recommended and non-recommended locations","TOPSIS-based ranking to identify the most suitable destinations based on user-selected criteria","Real-time tourism data visualization and analysis"]'
+                        data-tech='["PHP","Leaflet.js","Bootstrap","MySQL","Data Mining"]'
+                        data-repo="https://github.com/salsahany">
                         <img src="image/projek1.jpg" class="card-img-top" alt="Project 1">
                         <div class="card-body">
                             <h5 class="card-title">GoSabang</h5>
                             <p class="card-text">GIS-Based Tourism & Hospitality Smart Discovery System (PHP,
-                                Leaflet.js)
+                                Leaflet.js)</p>
                             </p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-8 col-lg-5 mb-4">
-                    <div class="card h-100">
+                    <div class="card h-100 project-card" data-title="GPF-AgroERP" data-role="Backend Developer"
+                        data-year="2023"
+                        data-problem="Farm operations and production management relied on manual record-keeping, making it difficult to monitor production performance, financial activities, and business operations efficiently.."
+                        data-solution="Developed an Integrated Poultry Farm Management System to centralize daily production records, sales transactions, financial management, employee payroll, and operational reporting within a single platform."
+                        data-features='["Manajemen produksi pertanian","Dashboard analitik hasil panen","Sistem tracking inventaris"]'
+                        data-tech='["CodeIgniter 3","MySQL","JavaScript"]' data-repo="https://github.com/salsahany">
                         <img src="image/projek2.png" class="card-img-top" alt="Project 2">
                         <div class="card-body">
                             <h5 class="card-title">GPF-AgroERP</h5>
@@ -112,7 +123,12 @@
                     </div>
                 </div>
                 <div class="col-md-8 col-lg-5 mb-4">
-                    <div class="card h-100">
+                    <div class="card h-100 project-card" data-title="Customs Clearance" data-role="Fullstack Developer"
+                        data-year="2024"
+                        data-problem="Sistem pengadaan dan administrasi bea cukai yang kompleks dan rentan terhadap human error."
+                        data-solution="Menciptakan INALUM Logistics Suite yang mengintegrasikan Procurement & Customs Clearance secara efisien."
+                        data-features='["Integrasi dokumen pengadaan","Otomatisasi proses bea cukai","Tracking status barang realtime"]'
+                        data-tech='["Laravel 8","Bootstrap","MySQL"]' data-repo="https://github.com/salsahany">
                         <img src="image/projek3.jpg" class="card-img-top" alt="Project 3">
                         <div class="card-body">
                             <h5 class="card-title">Customs Clearance</h5>
@@ -122,7 +138,12 @@
                     </div>
                 </div>
                 <div class="col-md-8 col-lg-5 mb-4">
-                    <div class="card h-100">
+                    <div class="card h-100 project-card" data-title="IDS-ERP" data-role="Software Engineer"
+                        data-year="2024"
+                        data-problem="Kurangnya sinkronisasi antara distribusi logistik dan manajemen keuangan perusahaan."
+                        data-solution="Mengembangkan sistem ERP (Enterprise Resource Planning) komprehensif untuk mendigitalisasi distribusi dan operasional finansial."
+                        data-features='["Modul manajemen distribusi","Laporan keuangan otomatis","Dashboard analitik terpusat"]'
+                        data-tech='["Laravel 12","ReactJs","MySQL"]' data-repo="https://github.com/salsahany">
                         <img src="image/projek5.png" class="card-img-top" alt="Project 4">
                         <div class="card-body">
                             <h5 class="card-title">IDS-ERP</h5>
@@ -306,6 +327,48 @@
             </div>
         </div>
     </footer>
+    <!-- Project Modal -->
+    <div id="projectModal" class="project-modal">
+        <div class="project-modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body-content">
+                <h3 id="modalTitle">Project Title</h3>
+                <div class="modal-subtitle">
+                    <span id="modalRole">Role</span> &bull; <span id="modalYear">Year</span>
+                </div>
+
+                <div class="modal-section">
+                    <h4><i class="bi bi-exclamation-triangle"></i>Problem</h4>
+                    <p id="modalProblem">Problem description...</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4><i class="bi bi-lightbulb"></i>Solution</h4>
+                    <p id="modalSolution">Solution description...</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4><i class="bi bi-star"></i>Main Features</h4>
+                    <ul id="modalFeatures">
+                        <!-- List items here -->
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4><i class="bi bi-code-slash"></i>Tech Stack</h4>
+                    <div id="modalTechStack" class="tech-stack-container">
+                        <!-- Badges here -->
+                    </div>
+                </div>
+
+                <div class="modal-action">
+                    <a href="#" id="modalRepoBtn" target="_blank" class="btn btn-primary"><i class="bi bi-github"></i>
+                        View Repository</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

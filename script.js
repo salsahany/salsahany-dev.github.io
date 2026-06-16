@@ -29,3 +29,104 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
       console.error("Error:", error);
     });
 });
+
+// Modal Logic for Projects
+document.addEventListener('DOMContentLoaded', () => {
+  const modal = document.getElementById('projectModal');
+  const closeBtn = document.querySelector('.close-modal');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  if (!modal || !closeBtn) return;
+
+  // DOM Elements inside modal
+  const modalTitle = document.getElementById('modalTitle');
+  const modalRole = document.getElementById('modalRole');
+  const modalYear = document.getElementById('modalYear');
+  const modalProblem = document.getElementById('modalProblem');
+  const modalSolution = document.getElementById('modalSolution');
+  const modalFeatures = document.getElementById('modalFeatures');
+  const modalTechStack = document.getElementById('modalTechStack');
+  const modalRepoBtn = document.getElementById('modalRepoBtn');
+
+  // Open modal when card is clicked
+  projectCards.forEach(card => {
+    card.addEventListener('click', () => {
+      // Get data attributes
+      const title = card.getAttribute('data-title');
+      const role = card.getAttribute('data-role');
+      const year = card.getAttribute('data-year');
+      const problem = card.getAttribute('data-problem');
+      const solution = card.getAttribute('data-solution');
+      let features = [];
+      let tech = [];
+      
+      try {
+          features = JSON.parse(card.getAttribute('data-features') || '[]');
+          tech = JSON.parse(card.getAttribute('data-tech') || '[]');
+      } catch (e) {
+          console.error("Error parsing JSON for features or tech", e);
+      }
+      
+      const repo = card.getAttribute('data-repo');
+
+      // Populate modal
+      if(modalTitle) modalTitle.textContent = title;
+      if(modalRole) modalRole.textContent = role;
+      if(modalYear) modalYear.textContent = year;
+      if(modalProblem) modalProblem.textContent = problem;
+      if(modalSolution) modalSolution.textContent = solution;
+
+      // Populate features
+      if(modalFeatures) {
+          modalFeatures.innerHTML = '';
+          features.forEach(feature => {
+            const li = document.createElement('li');
+            li.textContent = feature;
+            modalFeatures.appendChild(li);
+          });
+      }
+
+      // Populate tech stack
+      if(modalTechStack) {
+          modalTechStack.innerHTML = '';
+          tech.forEach(t => {
+            const span = document.createElement('span');
+            span.className = 'tech-badge';
+            span.textContent = t;
+            modalTechStack.appendChild(span);
+          });
+      }
+
+      // Set repo link
+      if(modalRepoBtn) {
+          modalRepoBtn.href = repo;
+      }
+
+      // Show modal
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden'; // Prevent scrolling on body
+    });
+  });
+
+  // Close modal functions
+  const closeModal = () => {
+    modal.classList.remove('show');
+    document.body.style.overflow = ''; // Restore scrolling
+  };
+
+  closeBtn.addEventListener('click', closeModal);
+
+  // Close when clicking outside modal content
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  // Close on ESC key
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('show')) {
+      closeModal();
+    }
+  });
+});

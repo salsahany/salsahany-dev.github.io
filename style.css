@@ -676,3 +676,144 @@ span {
     box-sizing: border-box;
   }
 }
+
+/* Project Modal Styles (Glassmorphism & Dark Theme) */
+.project-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-modal.show {
+  display: flex;
+  opacity: 1;
+}
+
+.project-modal-content {
+  background: rgba(19, 19, 19, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 30px rgba(90, 178, 255, 0.3);
+  border-radius: 20px;
+  width: 90%;
+  max-width: 700px;
+  padding: 3rem;
+  position: relative;
+  transform: scale(0.8);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  color: var(--text-color);
+  margin: auto;
+}
+
+.project-modal.show .project-modal-content {
+  transform: scale(1);
+}
+
+.close-modal {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  color: var(--text-color);
+  font-size: 3rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.close-modal:hover {
+  color: var(--main-color);
+  transform: scale(1.1);
+}
+
+.modal-body-content h3 {
+  color: var(--main-color);
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-subtitle {
+  font-size: 1.4rem;
+  color: #ccc;
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+}
+
+.modal-section {
+  margin-bottom: 2rem;
+}
+
+.modal-section h4 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--main-color);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.modal-section p, .modal-section ul {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #eee;
+}
+
+.modal-section ul {
+  padding-left: 2rem;
+}
+
+.modal-section ul li {
+  margin-bottom: 0.5rem;
+}
+
+.tech-stack-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.tech-badge {
+  background: rgba(90, 178, 255, 0.15);
+  border: 1px solid var(--main-color);
+  color: var(--main-color);
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.modal-action {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+/* Adjust project cards for clicking */
+.project-card {
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .project-modal-content {
+    padding: 2rem;
+    width: 95%;
+  }
+  .modal-body-content h3 {
+    font-size: 2.5rem;
+  }
+  .modal-section p, .modal-section ul {
+    font-size: 1.4rem;
+  }
+  .close-modal {
+    top: 1rem;
+    right: 1.5rem;
+  }
+}
