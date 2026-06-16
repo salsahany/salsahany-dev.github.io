@@ -10,10 +10,10 @@
 }
 
 :root {
-  --bg-color: #080808;
-  --second-bg-color: #131313;
-  --text-color: white;
-  --main-color: #5ab2ff;
+  --bg-color: #f5f7fa;
+  --second-bg-color: #e8edf3;
+  --text-color: #1a1a2e;
+  --main-color: #1a6bc4;
 }
 
 html {
@@ -32,7 +32,7 @@ body {
   left: 0;
   width: 100%;
   padding: 4rem 12% 4rem;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.3);
   backdrop-filter: blur(10px);
   display: flex;
   justify-content: space-between;
@@ -259,7 +259,7 @@ span {
 
 @keyframes typing {
 
-  <<<<<<< HEAD=======>>>>>>>153b2b7 (revisi) 10%,
+  10%,
   15%,
   30%,
   35%,
@@ -761,7 +761,8 @@ span {
   gap: 1rem;
 }
 
-.modal-section p, .modal-section ul {
+.modal-section p,
+.modal-section ul {
   font-size: 1.5rem;
   line-height: 1.6;
   color: #eee;
@@ -806,12 +807,16 @@ span {
     padding: 2rem;
     width: 95%;
   }
+
   .modal-body-content h3 {
     font-size: 2.5rem;
   }
-  .modal-section p, .modal-section ul {
+
+  .modal-section p,
+  .modal-section ul {
     font-size: 1.4rem;
   }
+
   .close-modal {
     top: 1rem;
     right: 1.5rem;
